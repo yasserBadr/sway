@@ -1,16 +1,33 @@
 # Sway
 
-An original, mobile-first microlearning authoring MVP built with Next.js and TypeScript.
+Sway is a microlearning authoring platform for building mobile-first training experiences with cards, quizzes, polls, media, learner previews, and SCORM export.
 
-## Run locally
+## Highlights
+
+- Course builder with text, image, video, audio, quiz, poll, and completion cards
+- Live learner preview
+- Publish flow with QR code and shareable course output
+- SCORM-focused export and runtime support
+- Responsive layout for desktop and mobile
+
+## Getting started
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The interactive demo includes the dashboard, course builder, live learner preview, publishing/QR flow, autosave feedback, and analytics.
+Then open `http://localhost:3000`.
 
-`supabase/schema.sql` contains the multi-tenant PostgreSQL model, indexes, versioning structure, and row-level-security policies. The UI is explicitly a local prototype and stores builder changes in versioned browser storage so edits survive refreshes. It does not yet connect to Supabase.
+## Project structure
 
-See `AUDIT_REPORT.md` for the tested status and production blockers.
+- `app/` - Next.js app routes and UI
+- `lib/` - export and publishing logic
+- `scripts/verify-scorm.mjs` - SCORM verification script
+- `supabase/schema.sql` - database schema reference
+
+## Notes
+
+- Builder changes are stored locally in the browser so edits survive refreshes.
+- The app currently works as a local prototype and does not connect to Supabase yet.
+- See `AUDIT_REPORT.md` for the latest verification notes and known gaps.
